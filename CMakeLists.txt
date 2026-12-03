@@ -33,6 +33,10 @@ add_executable(HunterX
         HunterX/ContentNodeTree.cpp
         HunterX/Platform.h
         HunterX/Platform.cpp
+        HunterX/InventoryItem.cpp
+        HunterX/InventoryItem.h
+        HunterX/Inventory.cpp
+        HunterX/Inventory.h
 )
 
 target_link_libraries(HunterX PRIVATE nlohmann_json::nlohmann_json)

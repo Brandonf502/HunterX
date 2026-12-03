@@ -188,8 +188,8 @@ void PlayGame::gameOn() {
 			break;
 
 		case GameMode::Inventory:
-			// Handle inventory logic
-			break;
+		std::cout << "Inventory" << std::endl;
+		break;
 
 		case GameMode::Narrating:
 			// Handle narrating logic
