@@ -1,7 +1,6 @@
 # .gitattributes
 # Last modified: 2026-12-06
 # Defines Git line-ending normalization and diff settings.
-
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 * text=auto
@@ -46,9 +45,7 @@
 #*.DOCX  diff=astextplain
 #*.dot   diff=astextplain
 #*.DOT   diff=astextplain
-#*.pdf   diff=astextplain
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
-*.mp4    diff=astextplain
 *.mp4 filter=lfs diff=lfs merge=lfs -text
