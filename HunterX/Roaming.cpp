@@ -1,3 +1,9 @@
+/*
+ * Roaming.cpp
+ * Last modified: 2026-12-06
+ * Manages exploration by area and communicates menu requests to the game loop.
+ */
+
 #include "Roaming.h"
 #include "TypeWrite.h"
 #include "Controller.h"
@@ -17,6 +23,7 @@ void AreaState::roam(Player& player) {
 		typeWrite("    ==== " + location + " ====    \n");
 		Area* playerArea = player.getCurrentArea(player.getCurrentLocation());
 		WhaleIsland whaleIsland(playerArea);
+		// A content path enables a scene prompt before the normal movement input.
 		bool hasContent = !player.getCurrentLocation()->getPath().empty();
 		if (hasContent) {
 			typeWrite("Press Enter.");

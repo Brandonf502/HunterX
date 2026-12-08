@@ -1,3 +1,9 @@
+/*
+ * Location.cpp
+ * Last modified: 2026-12-06
+ * Represents a map location with directional links, coordinates, and an optional content path.
+ */
+
 #include "Location.h"
 
 #include <vector>
@@ -65,6 +71,7 @@ Location::Coordinates Location::getCoordinates() const {
 	return this->position;
 }
 
+// The map represents its borders as nodes with no outgoing links.
 bool Location::isBorder() const{
 	if (
 		this->getNorth() == nullptr &&
@@ -78,6 +85,7 @@ bool Location::isBorder() const{
 }
 
 std::vector<Location*> Location::getNeighbors() const {
+	// The rendered paths connect playable locations and skip blocked border exits.
 	std::vector<Location*> neighbors;
 	if (getNorth() && !this->getNorth()->isBorder()) {
 		Location* northNeighbor = this->getNorth();

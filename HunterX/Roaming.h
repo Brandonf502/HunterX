@@ -1,3 +1,9 @@
+/*
+ * Roaming.h
+ * Last modified: 2026-12-06
+ * Manages exploration by area and communicates menu requests to the game loop.
+ */
+
 #pragma once
 #include "PlayerRequest.h"
 

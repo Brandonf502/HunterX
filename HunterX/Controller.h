@@ -1,3 +1,9 @@
+/*
+ * Controller.h
+ * Last modified: 2026-12-06
+ * Provides the interface for turning keystrokes into game actions.
+ */
+
 #pragma once
 
 enum class Action {

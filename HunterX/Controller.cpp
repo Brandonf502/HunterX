@@ -1,8 +1,9 @@
 /*
  * Controller.cpp
- * Converts keyboard input into the shared Input and Action types.
- * Platform macros select the Windows or shared macOS/Linux implementation.
+ * Last modified: 2026-12-06
+ * Provides the interface for turning keystrokes into game actions.
  */
+
 #include "Controller.h"
 
 #include <iostream>

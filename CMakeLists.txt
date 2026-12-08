@@ -1,3 +1,9 @@
+#[[
+CMakeLists.txt
+Last modified: 2026-12-06
+Configures the HunterX executable and its JSON library dependency.
+]]
+
 cmake_minimum_required(VERSION 3.20)
 project(HunterX LANGUAGES CXX)
 

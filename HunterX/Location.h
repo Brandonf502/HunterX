@@ -1,3 +1,9 @@
+/*
+ * Location.h
+ * Last modified: 2026-12-06
+ * Represents a map location with directional links, coordinates, and an optional content path.
+ */
+
 #pragma once
 #include <iostream>
 #include <vector>

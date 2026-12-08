@@ -1,3 +1,9 @@
+/*
+ * Player.cpp
+ * Last modified: 2026-12-06
+ * Represents the player character and tracks health and current location.
+ */
+
 #include "Player.h"
 
 

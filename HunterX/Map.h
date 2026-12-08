@@ -1,3 +1,9 @@
+/*
+ * Map.h
+ * Last modified: 2026-12-06
+ * Manages the world map, including its travel connections and console rendering.
+ */
+
 #pragma once
 #include <iostream>
 #include <vector>

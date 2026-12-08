@@ -1,3 +1,9 @@
+/*
+ * Map.cpp
+ * Last modified: 2026-12-06
+ * Manages the world map, including its travel connections and console rendering.
+ */
+
 #include "Map.h"
 
 #include <format>
@@ -12,6 +18,7 @@
 
 void Map::buildMap() {
 
+	// Reserve room before taking references to areas so insertion keeps them valid.
 	areas.reserve(3);
 	areas.emplace_back("Whale Island");
 	Area& whaleIsland = areas.back();
@@ -23,6 +30,7 @@ void Map::buildMap() {
 	areas.emplace_back("Greed Island");
 	Area& greedIsland = areas.back();
 
+	// Close the list into a ring so area navigation wraps in either direction.
 	whaleIsland.next = &heavensArena;
 	whaleIsland.previous = &greedIsland;
 	heavensArena.next = &greedIsland;
@@ -31,6 +39,7 @@ void Map::buildMap() {
 	greedIsland.previous = &heavensArena;
 
 
+	// Keep location addresses stable while assigning the directional links.
 	whaleIsland.locations.reserve(15);
 
 	whaleIsland.locations.emplace_back("Forest");
@@ -81,6 +90,7 @@ void Map::buildMap() {
 	southForest.setCoordinates({1,-1});
 
 
+	// Border nodes mark blocked exits and have no outgoing links.
 	northBorder.setArea(&whaleIsland);
 	eastBorder.setArea(&whaleIsland);
 	southBorder.setArea(&whaleIsland);
@@ -183,6 +193,7 @@ Map::gridBoundaries Map::getGridBoundaries(Area& area) {
 
 		Location::Coordinates position = location.getCoordinates();
 
+		// Seed the bounds from the first playable location, which may be off the origin.
 		if (!bounds) {
 			maxX = position.x;
 			maxY = position.y;
@@ -240,6 +251,7 @@ void Map::drawPaths(std::vector<std::string>& canvas, Area& area, gridBoundaries
 		}
 		Location::Coordinates position = location.getCoordinates();
 		std::vector<Location*> neighbors = location.getNeighbors();
+		// Translate world coordinates to canvas indices and flip Y because rows grow downward.
 		int column = (position.x - boundaries.minimum.x) * cellWidth;
 		int row = (boundaries.maximum.y - position.y) * 8;
 		for (const Location* neighbor : neighbors) {
@@ -268,6 +280,7 @@ void Map::drawPaths(std::vector<std::string>& canvas, Area& area, gridBoundaries
 			if (diagonal) {
 				int startColumn = std::min(column, neighborColumn) + 1;
 				int endColumn = std::max(column, neighborColumn);
+				// Interpolate the row for each interior column along the diagonal edge.
 				double slope = static_cast<double> (neighborRow - row) / (neighborColumn - column);
 				int lastRow = -1;
 
@@ -330,6 +343,7 @@ void Map::displayMap(Player& player) {
 			if (usableWidth == 0) {
 				std::cout << "terminal too small" << std::endl;
 			}
+			// Leave enough room for the longest label in the rightmost column.
 			int cellWidth = (screenWidth - static_cast<int>(longestNameLength)) / usableWidth;
 			int width = usableWidth * cellWidth + static_cast<int>(longestNameLength);
 			std::vector<std::string> mapCanvas = canvas(width, height);

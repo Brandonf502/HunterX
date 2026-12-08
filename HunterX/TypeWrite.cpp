@@ -1,3 +1,9 @@
+/*
+ * TypeWrite.cpp
+ * Last modified: 2026-12-06
+ * Provides animated console output and terminal clearing helpers.
+ */
+
 #include <iostream>
 #include <thread>
 #include <chrono>
@@ -13,9 +19,11 @@ void typeWrite(const std::string& letters) {
 }
 
 void clearScreen() {
+	// ANSI escapes clear the screen and scrollback and move the cursor home.
 	std::cout << "\x1B[2J\x1B[3J\x1B[H" << std::flush;
 }
 
 void clearContentArea() {
+	// Start clearing at row five to preserve the first four rows of the display.
 	std::cout << "\x1b[5;1H\x1b[J" << std::flush;
 }

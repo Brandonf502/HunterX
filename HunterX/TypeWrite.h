@@ -1,3 +1,9 @@
+/*
+ * TypeWrite.h
+ * Last modified: 2026-12-06
+ * Provides animated console output and terminal clearing helpers.
+ */
+
 #pragma once
 #include <string>
 

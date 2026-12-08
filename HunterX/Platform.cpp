@@ -1,6 +1,8 @@
-//
-// Created by Brandon on 11/9/2026.
-//
+/*
+ * Platform.cpp
+ * Last modified: 2026-12-06
+ * Provides platform detection and access to the visible console width.
+ */
 
 #include "Platform.h"
 
@@ -13,6 +15,7 @@ int Platform::getScreenWidth() {
         return 80;
     }
 
+    // Both window edges are inclusive, so add one to get the visible column count.
     int width = information.srWindow.Right - information.srWindow.Left + 1;
     return width;
 }

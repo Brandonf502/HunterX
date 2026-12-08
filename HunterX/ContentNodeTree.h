@@ -1,6 +1,8 @@
-//
-// Created by Brandon on 10/26/2026.
-//
+/*
+ * ContentNodeTree.h
+ * Last modified: 2026-12-06
+ * Manages branching scenes, including loading JSON and navigating choices.
+ */
 
 #pragma once
 #include "ContentNode.h"

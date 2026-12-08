@@ -1,3 +1,9 @@
+<!--
+HunterX.slnx
+Last modified: 2026-12-06
+Defines the Visual Studio solution and its project configurations.
+-->
+
 <Solution>
   <Configurations>
     <Platform Name="x64" />

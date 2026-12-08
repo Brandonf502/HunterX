@@ -1,3 +1,9 @@
+/*
+ * CharacterCreation.cpp
+ * Last modified: 2026-12-06
+ * Provides character creation and saving for the console game.
+ */
+
 #include "CharacterCreation.h"
 #include "TypeWrite.h"
 #include <iostream>

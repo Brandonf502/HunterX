@@ -1,3 +1,9 @@
+<!--
+HunterX.run.xml
+Last modified: 2026-12-06
+Configures the CLion run target and working directory for game data.
+-->
+
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="HunterX" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="" WORKING_DIR="$PROJECT_DIR$/HunterX" PASS_PARENT_ENVS_2="true" PROJECT_NAME="HunterX" TARGET_NAME="HunterX" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="HunterX" RUN_TARGET_NAME="HunterX" USE_EXTERNAL_CONSOLE="true">
     <method v="2">

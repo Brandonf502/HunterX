@@ -1,6 +1,9 @@
-//
-// Created by Brandon on 10/26/2026.
-//
+/*
+ * ContentNodeTree.cpp
+ * Last modified: 2026-12-06
+ * Manages branching scenes, including loading JSON and navigating choices.
+ */
+
 #include "ContentNodeTree.h"
 #include "Controller.h"
 #include "TypeWrite.h"
@@ -68,7 +71,7 @@ void ContentNodeTree::moveNodes(Player& player) {
     while (atLocation) {
         bool hasParent = currentNode->getParent();
         displayCurrentNode(player);
-        //Check if Leaf node
+        // A finished scene uses its explicit return link when Enter is pressed.
         if (currentNode->isLeaf()) {
             std::cout << "Press Enter to continue..." << std::endl;
             Input action = getAction();
@@ -86,6 +89,7 @@ void ContentNodeTree::moveNodes(Player& player) {
             if (action.action == Action::Number &&
                 action.number >= 1 &&
                 action.number <= choices) {
+                // Menu choices start at 1 and child indices start at 0.
                 currentNode = currentNode->getChildren()[action.number - 1];
                 }
             else if (action.action == Action::Back) {
@@ -111,6 +115,7 @@ void ContentNodeTree::loadContent(std::string& filePath) {
     file >> data;
 
     addContent(data, &root);
+    // Resolve return targets after traversal so forward references can be found.
     while (!pendingReturns.empty()) {
         const auto& pending = pendingReturns.front();
         contentNode* node = pending.first;
@@ -164,6 +169,7 @@ void ContentNodeTree::addContent(const nlohmann::json& data, contentNode* node) 
                     contentNode* newChild = child.get();
 
 
+                    // The tree owns the allocation while its links keep pointers to the node.
                     ownedNodes.push_back(std::move(child));
                     node->addChild(newChild);
                     addContent(choice, newChild);

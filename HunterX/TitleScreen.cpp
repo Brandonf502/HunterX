@@ -1,3 +1,9 @@
+/*
+ * TitleScreen.cpp
+ * Last modified: 2026-12-06
+ * Provides the console title screen and its start and exit options.
+ */
+
 #include "TitleScreen.h"
 #include "TypeWrite.h"
 #include <iostream>

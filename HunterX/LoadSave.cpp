@@ -1,3 +1,9 @@
+/*
+ * LoadSave.cpp
+ * Last modified: 2026-12-06
+ * Supports reading saved character records and presenting them as numbered choices.
+ */
+
 #include "LoadSave.h"
 #include "TypeWrite.h"
 #include <fstream>
@@ -14,6 +20,7 @@ std::vector<savedStates> loadSavedGames() {
 	std::string line;
 	savedStates currentSave;
 	while (std::getline(saveFile, line)) {
+		// A blank line marks the end of a saved character record.
 		if (line.empty()) {
 			savedGames.push_back(currentSave);
 			currentSave = savedStates();
@@ -35,6 +42,7 @@ std::vector<savedStates> loadSavedGames() {
 		
 	}
 
+	// The last named record can end at EOF without a blank separator.
 	if (!currentSave.playerName.empty()) {
 		savedGames.push_back(currentSave);
 	}

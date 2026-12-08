@@ -1,3 +1,9 @@
+/*
+ * Area.h
+ * Last modified: 2026-12-06
+ * Defines a world area, its locations, and its links to other areas.
+ */
+
 #pragma once
 #include "Location.h"
 #include <iostream>

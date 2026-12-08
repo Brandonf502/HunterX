@@ -1,5 +1,7 @@
-//
-// Created by Brandon on 11/26/2026.
-//
+/*
+ * Inventory.cpp
+ * Last modified: 2026-12-06
+ * Provides the inventory class for the game.
+ */
 
 #include "Inventory.h"

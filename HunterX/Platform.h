@@ -1,6 +1,9 @@
-//
-// Created by Brandon on 11/9/2026.
-//
+/*
+ * Platform.h
+ * Last modified: 2026-12-06
+ * Provides platform detection and access to the visible console width.
+ */
+
 #pragma once
 #include <string>
 

@@ -1,6 +1,9 @@
-//
-// Created by Brandon on 10/26/2026.
-//
+/*
+ * ContentNode.h
+ * Last modified: 2026-12-06
+ * Represents a story node with text, dialogue, and navigation links.
+ */
+
 #pragma once
 #include <iostream>
 #include <vector>

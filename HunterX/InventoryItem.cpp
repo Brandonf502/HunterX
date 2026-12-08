@@ -1,6 +1,8 @@
-//
-// Created by Brandon on 11/26/2026.
-//
+/*
+ * InventoryItem.cpp
+ * Last modified: 2026-12-06
+ * Represents an inventory item with a name and type.
+ */
 
 #include "InventoryItem.h"
 
@@ -20,10 +22,11 @@ std::string InventoryItem::getItemName() {
     return itemName;
 }
 
-void InventoryItem::attribute() {
+/*void InventoryItem::attribute() {
    
 }
 
 void InventoryItem::useItem() {
 
 }
+*/

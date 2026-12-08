@@ -1,3 +1,9 @@
+/*
+ * MainMenu.cpp
+ * Last modified: 2026-12-06
+ * Provides the console menu for starting, loading, or exiting the game.
+ */
+
 #include "MainMenu.h"
 #include "TypeWrite.h"
 #include <fstream>

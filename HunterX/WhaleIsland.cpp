@@ -1,3 +1,9 @@
+/*
+ * WhaleIsland.cpp
+ * Last modified: 2026-12-06
+ * Handles Whale Island movement and interactive scenes.
+ */
+
 #include "WhaleIsland.h"
 
 WhaleIsland::WhaleIsland(Area* whaleIslandArea) {
@@ -17,6 +23,7 @@ std::string WhaleIsland::locationName(Player& player) {
 
 Location* WhaleIsland::movement(Player& player, Input& input) {
 	Location* currentLocation = player.getCurrentLocation();
+	// A direction-named border blocks movement and leaves the player in place.
 	if (input.action == Action::North && currentLocation->getNorth() != nullptr) {
 		if (currentLocation->getNorth()->getName() == "North") {
 			currentLocation = currentLocation;

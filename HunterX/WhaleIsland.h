@@ -1,3 +1,9 @@
+/*
+ * WhaleIsland.h
+ * Last modified: 2026-12-06
+ * Handles Whale Island movement and interactive scenes.
+ */
+
 #pragma once
 #include "Area.h"
 #include "Player.h"

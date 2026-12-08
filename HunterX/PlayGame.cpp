@@ -1,3 +1,9 @@
+/*
+ * PlayGame.cpp
+ * Last modified: 2026-12-06
+ * Manages the game loop and transitions between menus, character setup, and exploration.
+ */
+
 #include "PlayGame.h"
 #include "TitleScreen.h"
 #include "MainMenu.h"
@@ -15,6 +21,7 @@ void PlayGame::gameOn() {
 
 	GameState state;
 	Controller controller;
+	// Build the world before assigning a starting location to a character.
 	map.buildMap();
 
 
@@ -148,6 +155,7 @@ void PlayGame::gameOn() {
 				}
 				roaming.roam(player);
 
+				// Hand control back to the outer loop when roaming requests another mode.
 				switch (roaming.playerRequest) {
 				case PlayerRequest::Inventory: {
 					state.previousMode = state.currentMode;

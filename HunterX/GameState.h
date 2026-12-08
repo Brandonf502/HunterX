@@ -1,3 +1,9 @@
+/*
+ * GameState.h
+ * Last modified: 2026-12-06
+ * Represents the game mode and provides a save-file check.
+ */
+
 #pragma once
 #include <fstream>
 

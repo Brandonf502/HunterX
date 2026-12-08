@@ -1,6 +1,8 @@
-//
-// Created by Brandon on 10/26/2026.
-//
+/*
+ * ContentNode.cpp
+ * Last modified: 2026-12-06
+ * Represents a story node with text, dialogue, and navigation links.
+ */
 
 #include "ContentNode.h"
 
@@ -29,6 +31,7 @@ void contentNode::setReturn(contentNode* newReturn) {
 }
 
 void contentNode::addChild(contentNode* newChild) {
+    // Store the reverse link for Backspace navigation.
     newChild->parent = this;
     this->children.push_back(newChild);
 

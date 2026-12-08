@@ -1,3 +1,9 @@
+/*
+ * LoadSave.h
+ * Last modified: 2026-12-06
+ * Supports reading saved character records and presenting them as numbered choices.
+ */
+
 #pragma once
 
 #include <vector>
